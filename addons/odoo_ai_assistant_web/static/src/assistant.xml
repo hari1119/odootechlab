@@ -1,0 +1,32 @@
+<templates xml:space="preserve">
+<t t-name="odoo_ai_assistant_web.Chat">
+    <div class="h-100 overflow-auto p-3 p-md-4 bg-light">
+        <div class="container" style="max-width: 1000px;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div><h2>Odoo TechLab Voice Assistant</h2><p class="text-muted">Read-only ERP queries · current user permissions</p></div>
+                <button class="btn btn-outline-secondary" t-on-click="clear" t-att-disabled="busy() or listening()">Clear</button>
+            </div>
+            <div class="alert alert-info">English, Tamil and Tanglish supported patterns. Dates use your browser timezone. Voice may use a browser cloud service. Review the transcript before querying.</div>
+            <div class="card p-3 mb-3">
+                <form t-on-submit="submit">
+                    <label for="techlab_question" class="form-label">Ask about your business</label>
+                    <textarea id="techlab_question" class="form-control mb-2" rows="2" maxlength="400" t-att-value="question()" t-on-input="setQuestion" placeholder="This month sales total"/>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <select class="form-select w-auto" t-on-change="setLanguage" t-att-value="language()"><option value="en-IN">English / Tanglish</option><option value="ta-IN">Tamil</option></select>
+                        <button type="button" class="btn btn-outline-primary" t-on-click="voice" t-att-disabled="busy()"><i class="fa fa-microphone me-1"/><t t-esc="listening() ? 'Stop' : 'Speak'"/></button>
+                        <button type="submit" class="btn btn-primary" t-att-disabled="busy() or listening()"><t t-esc="busy() ? 'Querying…' : 'Ask'"/></button>
+                    </div>
+                </form>
+                <div class="d-flex flex-wrap gap-2 mt-3"><button t-foreach="examples" t-as="example" t-key="example" class="btn btn-sm btn-outline-secondary" t-on-click="() => this.choose(example)"><t t-esc="example"/></button></div>
+            </div>
+            <div t-if="error()" class="alert alert-warning" role="alert"><t t-esc="error()"/></div>
+            <div t-foreach="messages()" t-as="msg" t-key="msg_index" class="card mb-3 p-3">
+                <div class="text-end mb-2 fw-bold"><t t-esc="msg.q"/></div>
+                <h5><t t-esc="msg.label"/></h5><p><t t-esc="msg.summary"/></p>
+                <div t-if="msg.rows.length" class="table-responsive"><table class="table table-sm table-striped"><thead><tr><th t-foreach="msg.fields" t-as="field" t-key="field"><t t-esc="field"/></th></tr></thead><tbody><tr t-foreach="msg.rows" t-as="record" t-key="record_index"><td t-foreach="msg.fields" t-as="field" t-key="field"><t t-esc="cell(record[field])"/></td></tr></tbody></table></div>
+                <details><summary>Query filters</summary><pre class="text-wrap"><t t-esc="msg.filter"/></pre></details>
+            </div>
+        </div>
+    </div>
+</t>
+</templates>
