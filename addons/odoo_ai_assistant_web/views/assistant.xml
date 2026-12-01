@@ -1,0 +1,7 @@
+<odoo>
+    <record id="action_assistant" model="ir.actions.client">
+        <field name="name">Voice Assistant</field>
+        <field name="tag">odoo_ai_assistant_web.chat</field>
+    </record>
+    <menuitem id="menu_assistant" name="Voice Assistant" action="action_assistant" sequence="85" groups="base.group_user"/>
+</odoo>
