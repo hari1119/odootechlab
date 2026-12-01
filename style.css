@@ -42,7 +42,7 @@ body{isolation:isolate}
 @media(max-width:650px){#neural-network{opacity:.48}.service{backdrop-filter:none}}
 
 
-/* Humanoid on the original page background; no stage card or backdrop. */
+/* Software architecture on the original page background. */
 .robot-journey{padding-block:85px 28px}
 .robot-intro{max-width:800px;margin-bottom:36px}
 .robot-story{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr);align-items:start;gap:clamp(24px,5vw,74px)}
@@ -65,7 +65,7 @@ body{isolation:isolate}
 @media(max-height:540px){.robot-stage{top:72px}.robot-viewport{height:clamp(180px,69vh,350px)}}
 @media(prefers-reduced-motion:reduce){.robot-stage{position:relative;top:auto}.robot-chapter{min-height:0;padding-block:10px}.robot-chapter-card{opacity:1}.robot-chapter.current .robot-chapter-card{transform:none}}
 
-/* Source code appears next to the humanoid, directly on the page. */
+/* Source code appears next to the architecture visualization. */
 .robot-code-demo{margin-top:24px;padding:12px 0 10px;min-width:0;border-top:1px solid #25dccb38;background:transparent}
 .robot-code-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#a9b8cc;font:11px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
 .robot-code-meta span:first-child{color:#d9c7fb}
@@ -80,3 +80,13 @@ body{isolation:isolate}
 @media(max-width:850px){.robot-story{grid-template-columns:minmax(0,.80fr) minmax(0,1.2fr);gap:10px}.robot-chapter{min-height:clamp(480px,70vh,640px)}.robot-code-meta{font-size:9px;flex-wrap:wrap}.robot-code-demo{margin-top:16px}.robot-code-demo pre{font-size:10px;min-height:12em}.robot-chapter-card{min-width:0}.robot-tech span{overflow-wrap:anywhere}}
 @media(max-width:480px){.robot-story{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}.robot-viewport{height:clamp(200px,42vh,350px)}}
 @media(prefers-reduced-motion:reduce){.robot-chapter{min-height:0}.robot-code-demo.typing code:after{animation:none}}
+
+/* Architectural model, deliberately frameless. */
+.robot-stage{top:clamp(72px,10vh,108px)}
+.robot-viewport{height:clamp(340px,66vh,660px)}
+.architecture-label{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:2px;text-align:center;font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;color:#d4c4ec}
+.architecture-dot{width:7px;height:7px;background:#25dccb;border-radius:50%;box-shadow:0 0 12px #25dccb}
+#architecture-stack{color:#73e8da;font-size:10px}
+@media(max-width:850px){.robot-story{grid-template-columns:minmax(0,1fr);gap:10px}.robot-stage{top:65px;z-index:2;background:linear-gradient(180deg,#130e20f5,#130e20e6 80%,#130e2000);pointer-events:none}.robot-viewport{height:clamp(190px,35vh,310px)}.architecture-label{font-size:9px;padding-bottom:8px;gap:5px}.robot-chapter{min-height:clamp(420px,66vh,600px);align-items:end;padding-bottom:22px}.robot-chapter-card{width:100%;padding-left:15px}.robot-chapter h3{font-size:24px}.robot-code-demo pre{font-size:12px;min-height:9em}.robot-code-demo{margin-top:14px}}
+@media(max-height:590px) and (max-width:850px){.robot-stage{position:relative;top:auto;background:none}.robot-chapter{min-height:0;align-items:start;padding-bottom:16px}}
+@media(prefers-reduced-motion:reduce){.robot-stage{position:relative;top:auto;background:none}.robot-chapter{min-height:0}}
