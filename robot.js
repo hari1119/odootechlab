@@ -9,7 +9,7 @@ const phases=[
  {name:'CONNECT',file:'automation.py',activity:'Connecting AI, APIs and analytics',code:'async def automate(order):\n    result = await analyze(order)\n    await sync_to_erp(result)\n    return generate_report(result)'},
  {name:'LAUNCH',file:'deploy.yml',activity:'Testing and delivering software',code:'steps:\n  - run: pytest\n  - run: docker build -t business-app .\n  - run: deploy --environment production'}
 ];
-let stage=0,progress=0,active=true,dirty=true,frame=0,clock=0,last=0,pose=0;
+let stage=0,progress=0,active=true,dirty=true,frame=0,clock=0,last=0,pose=0,renderReady=false;
 function setStage(i){
  stage=i;
  const p=phases[i];document.getElementById('robot-stage-counter').textContent='0'+(i+1)+' / 04';
@@ -108,11 +108,11 @@ function render(){
  }
 }
 function loop(now){frame=0;if(!active||document.hidden)return;const dt=last?Math.min(.05,(now-last)/1000):.016;last=now;if(!reduced.matches){clock+=dt;pose+=(stage-pose)*Math.min(1,dt*6);render();frame=requestAnimationFrame(loop)}else if(dirty){pose=stage;render();dirty=false}}
-function start(){if(active&&!document.hidden&&!frame){last=0;frame=requestAnimationFrame(loop)}}
+function start(){if(renderReady&&active&&!document.hidden&&!frame){last=0;frame=requestAnimationFrame(loop)}}
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();active=false;if(frame)cancelAnimationFrame(frame);frame=0;canvas.parentElement.classList.remove('has-3d')});
-const observer=new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active){dirty=true;start()}else if(frame){cancelAnimationFrame(frame);frame=0}},{rootMargin:'100px'});observer.observe(canvas.parentElement);
-new ResizeObserver(resize).observe(canvas.parentElement);
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active){dirty=true;start()}else if(frame){cancelAnimationFrame(frame);frame=0}},{rootMargin:'100px'});observer.observe(canvas.parentElement);}
+if('ResizeObserver' in window)new ResizeObserver(resize).observe(canvas.parentElement);else addEventListener('resize',resize,{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0}else start()});
 reduced.addEventListener('change',()=>{dirty=true;start()});
-canvas.parentElement.classList.add('has-3d');resize();scrollState();
+renderReady=true;canvas.parentElement.classList.add('has-3d');resize();scrollState();
 })();
